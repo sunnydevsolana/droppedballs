@@ -70,7 +70,6 @@
   .art-card{margin:26px auto 0;max-width:580px;padding:12px;border-radius:24px;position:relative;
     background:linear-gradient(160deg,rgba(255,215,106,.28),rgba(166,120,255,.20) 55%,rgba(255,92,138,.18));
     border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(166,120,255,.18);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  .art-card:hover{transform:translateY(-6px) scale(1.012)}
   .socialrow{display:flex;gap:12px;justify-content:center;margin:18px auto 0;max-width:560px}
   .socialcard{flex:1;text-align:center;padding:13px 10px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.5px;transition:.2s}
   .socialcard:hover{border-color:rgba(255,215,106,.65);color:var(--gold)}
@@ -135,16 +134,18 @@
   .minicd.show{display:inline-block}
   .hero-art .art-card{perspective:900px}
   .art-card{position:relative;overflow:hidden}
-  .art-card::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
   @keyframes shine{0%,55%{left:-70%}85%,100%{left:130%}}
   .dropball{position:fixed;left:50%;top:-90px;width:56px;height:56px;margin-left:-28px;border-radius:50%;z-index:60;pointer-events:none;background:radial-gradient(circle at 35% 32%,#fff8dd,#ffd76a 45%,#ff8a3c 78%,#b3541e);box-shadow:0 0 44px rgba(255,183,77,.85),inset 0 -8px 16px rgba(120,40,0,.45)}
   .dropball.fall{animation:dropfall 2.3s cubic-bezier(.45,0,.9,.55) forwards}
   @keyframes dropfall{0%{top:-90px}70%{top:56vh}82%{top:47vh}92%{top:53vh}100%{top:50vh}}
-  .art-card.rv{transform:translateY(-90px)}
-  .art-card.rv.in{animation:dropin .95s cubic-bezier(.28,.84,.42,1)}
   @keyframes dropin{0%{transform:translateY(-90px);opacity:0}55%{transform:translateY(7px);opacity:1}76%{transform:translateY(-3px)}100%{transform:translateY(0)}}
-  .artswing{transform-origin:50% -12%;will-change:transform}
-  #artfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .art-card{aspect-ratio:1/1}
+  .bgimg,.pairimg{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;border-radius:16px}
+  .bgimg{z-index:1}
+  #artfx{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none;z-index:2;border-radius:16px}
+  .pairimg{z-index:3;transform-origin:50% 0%;will-change:transform}
+  .pairimg.pre{transform:translateY(-112%)}
+  .stampimg{position:absolute;left:3.6%;top:3.6%;width:13.5%;z-index:4;pointer-events:none}
   .art-card{touch-action:pan-y;cursor:grab}
   .art-card:active{cursor:grabbing}
   .art{pointer-events:none}
@@ -191,7 +192,7 @@
   </section>
   </div>
   <div class="hero-art">
-  <div class="art-card rv"><div class="artswing"><img class="art" id="art" src="art.webp" alt="DROPPEDBALLS — a pair hanging over 2027, fireworks behind, Dev'd by Sunny stamp"></div><canvas id="artfx"></canvas></div>
+  <div class="art-card" id="stage"><img class="bgimg" src="bg.jpg" alt="DROPPEDBALLS — a pair dropping in over 2027 under a black sky, Dev'd by Sunny stamp"><canvas id="artfx"></canvas><img class="pairimg pre" id="pair" src="pair.png" alt=""><img class="stampimg" src="stamp.png" alt=""></div>
   <div class="socialrow rv">
     <a class="socialcard" href="https://x.com/SunnyDevSol" target="_blank" rel="noopener">X — @SunnyDevSol</a>
     <a class="socialcard" href="https://t.me/SunnyDevSolana" target="_blank" rel="noopener">Telegram — Channel</a>
@@ -300,51 +301,53 @@
 
   // scroll reveal
   var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    es.forEach(function(e){ e.target.classList.toggle('in', e.isIntersecting); });
   }, {threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
-  // subtle parallax on the art
-  var art = document.getElementById('art');
-  addEventListener('scroll', function(){
-    var r = art.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0){
-      var p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
-      art.style.transform = 'translateY(' + (p * -14) + 'px) scale(1.04)';
-    }
-  }, {passive:true});
 
   // sticky mini countdown in the top bar once the hero clock scrolls away
   var cdSec = document.getElementById('countdown'), mini = document.getElementById('minicd');
   new IntersectionObserver(function(es){ es.forEach(function(e){ mini.classList.toggle('show', !e.isIntersecting); }); }, {threshold:0}).observe(cdSec);
 
-  // art tilt follows the pointer; shine sweep is CSS
-  var card = document.querySelector('.art-card');
-  card.addEventListener('pointermove', function(e){
-    var r = card.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
-    card.style.transform = 'rotateY(' + (x*9) + 'deg) rotateX(' + (-y*9) + 'deg)';
-  });
-  card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+  var card = document.getElementById('stage');
 
   // interactive art: swipe/drag swings the pair from the top; fireworks burst inside the picture
-  var swingEl = document.querySelector('.artswing'), sw = {a:0, v:0, drag:false, lastX:0, raf:0};
+  var swingEl = document.getElementById('pair'), sw = {a:0, v:0, drag:false, lastX:0, raf:0, dropped:false};
+  function swRender(){ swingEl.style.transform = 'rotate(' + sw.a.toFixed(2) + 'deg) translateX(' + (sw.a*2.4).toFixed(1) + 'px)'; }
   function swLoop(){
+    if (!sw.dropped){ sw.raf = 0; return; }
     if (!sw.drag){ sw.v += (-sw.a*0.045 - sw.v*0.035); sw.a += sw.v; }
-    swingEl.style.transform = 'rotate(' + sw.a.toFixed(2) + 'deg) scale(1.03)';
+    swRender();
     if (sw.drag || Math.abs(sw.a) > 0.02 || Math.abs(sw.v) > 0.02){ sw.raf = requestAnimationFrame(swLoop); }
-    else { sw.a = 0; swingEl.style.transform = 'rotate(0deg) scale(1.03)'; sw.raf = 0; }
+    else { sw.a = 0; swRender(); sw.raf = 0; }
   }
+  function dropPair(){
+    if (sw.dropped) return;
+    swingEl.classList.remove('pre');
+    var anim = swingEl.animate([
+      {transform:'translateY(-112%) rotate(0deg)'},
+      {transform:'translateY(2.5%) rotate(0deg)', offset:.6},
+      {transform:'translateY(-1%) rotate(0deg)', offset:.8},
+      {transform:'translateY(0) rotate(0deg)'}
+    ], {duration:1000, easing:'cubic-bezier(.28,.84,.42,1)', fill:'forwards'});
+    anim.onfinish = function(){ sw.dropped = true; swRender(); anim.cancel(); swKick(); };
+  }
+  new IntersectionObserver(function(es){ es.forEach(function(e){
+    if (e.isIntersecting) dropPair();
+    else { sw.dropped = false; swingEl.classList.add('pre'); swingEl.style.transform = ''; }
+  }); }, {threshold:.3}).observe(card);
   function swKick(){ if (!sw.raf) sw.raf = requestAnimationFrame(swLoop); }
   card.addEventListener('pointerdown', function(e){ sw.drag = true; sw.lastX = e.clientX; swKick(); });
   card.addEventListener('pointermove', function(e){
     if (!sw.drag) return;
     var dx = e.clientX - sw.lastX; sw.lastX = e.clientX;
-    sw.a = Math.max(-16, Math.min(16, sw.a + dx*0.09)); sw.v = dx*0.03; swKick();
+    sw.a = Math.max(-7, Math.min(7, sw.a + dx*0.05)); sw.v = dx*0.016; swKick();
   });
   ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ card.addEventListener(ev, function(){ sw.drag = false; swKick(); }); });
 
   var acv = document.getElementById('artfx'), actx = acv.getContext('2d'), AW, AH, aparts = [], rockets = [];
-  function asize(){ AW = acv.width = card.clientWidth; AH = acv.height = card.clientHeight; }
+  function asize(){ AW = acv.width = acv.clientWidth; AH = acv.height = acv.clientHeight; }
   asize(); addEventListener('resize', asize);
   var acolors = ['#ffd76a','#ffb347','#ff8a3c','#ff5c8a','#ff7ad9','#a678ff','#fff3c9'];
   function aexplode(x, y){
@@ -355,7 +358,7 @@
     }
   }
   function alaunch(){
-    rockets.push({x:AW*(0.10+Math.random()*0.80), y:AH+4, vy:-(2.6+Math.random()*1.6), apex:AH*(0.08+Math.random()*0.30)});
+    rockets.push({x:AW*(0.10+Math.random()*0.80), y:AH*0.72, vy:-(2.6+Math.random()*1.6), apex:AH*(0.08+Math.random()*0.30)});
   }
   setInterval(function(){ if (rockets.length < 3) alaunch(); }, 1500); setTimeout(alaunch, 400);
   card.addEventListener('pointerdown', function(e){
