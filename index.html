@@ -138,6 +138,7 @@
   .dropball{position:fixed;left:50%;top:-90px;width:56px;height:56px;margin-left:-28px;border-radius:50%;z-index:60;pointer-events:none;background:radial-gradient(circle at 35% 32%,#fff8dd,#ffd76a 45%,#ff8a3c 78%,#b3541e);box-shadow:0 0 44px rgba(255,183,77,.85),inset 0 -8px 16px rgba(120,40,0,.45)}
   .dropball.fall{animation:dropfall 2.3s cubic-bezier(.45,0,.9,.55) forwards}
   @keyframes dropfall{0%{top:-90px}70%{top:56vh}82%{top:47vh}92%{top:53vh}100%{top:50vh}}
+  @media (max-width:700px){ .minicd.show{position:fixed;top:88px;left:50%;transform:translateX(-50%);z-index:55;font-size:11.5px;padding:5px 11px;box-shadow:0 6px 20px rgba(0,0,0,.45)} }
   @media (max-width:560px){ .bar nav a{padding:7px 9px;font-size:12px} .tile{min-width:66px} .tile .n{font-size:27px} .bar .logo{font-size:12.5px} .bar .logo .barstamp{height:26px} .marquee{margin-top:84px} }
 
   @font-face{font-family:'Ethnocentric';src:url('ethnocentric.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
