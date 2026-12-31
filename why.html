@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DROPPEDBALLS — New Year, New Meme | Sunny Dev #016</title>
+<meta name="description" content="DROPPEDBALLS — New Year, new meme. Every New Year the ball drops in New York. This year, ours will too. Serial #016 by Sunny Dev on Solana / pump.fun.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DROPPEDBALLS">
+<meta property="og:title" content="DROPPEDBALLS — This year, ours will too.">
+<meta property="og:description" content="New Year, new meme. The countdown is running — ape before the ball drops. Serial #016, dev'd by Sunny.">
+<meta property="og:url" content="https://droppedballs.netlify.app/">
+<meta property="og:image" content="https://droppedballs.netlify.app/art.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DROPPEDBALLS — This year, ours will too.">
+<meta name="twitter:description" content="New Year, new meme. The countdown is running — ape before the ball drops. Serial #016, dev'd by Sunny.">
+<meta name="twitter:image" content="https://droppedballs.netlify.app/art.jpg">
+<link rel="icon" type="image/png" href="stamp.png">
+<link rel="apple-touch-icon" href="stamp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#ffd76a; --gold2:#ffb84d; --orange:#ff8a3c; --violet:#a678ff; --pink:#ff5c8a;
+    --ink:#060310; --panel:rgba(17,11,32,.82); --line:rgba(166,120,255,.30);
+    --txt:#f5efe0; --dim:#b7ab90;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--txt);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+  #fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+    radial-gradient(1000px 520px at 50% -12%,rgba(166,120,255,.22),transparent 62%),
+    radial-gradient(760px 460px at 88% 26%,rgba(255,138,60,.12),transparent 60%),
+    radial-gradient(760px 460px at 8% 58%,rgba(70,140,255,.12),transparent 60%)}
+  /* top bar */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:12px 20px;background:rgba(6,3,16,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(166,120,255,.18)}
+  .bar .logo{font-family:'Ethnocentric','Orbitron','Archivo Black',sans-serif;font-size:15px;letter-spacing:1px;color:#fff;text-decoration:none;display:flex;flex-direction:column;line-height:1.15}
+  .bar .logo .logotitle{border:1.5px solid rgba(255,215,106,.75);border-radius:7px;padding:3px 9px 4px;box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 12px rgba(255,215,106,.08)}
+.bar .logo .logotitle{color:var(--gold)}
+  .bar .logo .logotitle span{color:#fff}
+  .bar .logo .barstamp{height:36px;width:auto;margin-top:5px;align-self:flex-start;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+  .bar .logo .devbanner{margin-top:5px;align-self:flex-start;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:9.5px;letter-spacing:1.6px;color:#2a1802;background:linear-gradient(180deg,#ffe9a3 0%,#f6c453 38%,#d99a26 62%,#a86e0c 100%);padding:2.5px 12px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);text-shadow:0 1px 0 rgba(255,246,200,.65);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+  .bar .logo span{color:var(--gold)}
+  .bar nav{display:flex;gap:8px}
+  .bar nav a{color:var(--dim);text-decoration:none;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);transition:.2s;min-width:108px;text-align:center;background:rgba(13,8,25,.45)}
+  .bar nav a:hover{color:#fff;border-color:var(--line);background:rgba(166,120,255,.08)}
+  .bar nav a.cta{color:#170e02;background:linear-gradient(94deg,var(--gold),var(--orange));border:none;min-width:108px}
+  /* marquee */
+  .marquee{position:relative;z-index:2;margin-top:96px;overflow:hidden;transform:rotate(-1.6deg) scale(1.03);border-bottom:1px solid rgba(255,215,106,.25);
+    background:linear-gradient(90deg,rgba(255,183,77,.14),rgba(255,92,138,.10),rgba(166,120,255,.14));padding:9px 0}
+  .marquee .track{display:flex;gap:0;white-space:nowrap;animation:scroll 34s linear infinite;font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;font-weight:700;letter-spacing:2px;color:var(--gold)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .marquee:hover .track,.marquee:active .track{animation-play-state:paused}
+  .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:8px 20px 80px;text-align:center}
+  .kicker{display:inline-block;font-family:'JetBrains Mono',monospace;letter-spacing:3px;font-size:11px;color:var(--violet);
+    text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:7px 16px;background:rgba(13,8,25,.6)}
+  h1{font-family:'Ethnocentric','Orbitron','Archivo Black',sans-serif;font-size:clamp(46px,11vw,96px);line-height:.94;margin:12px 0 6px;letter-spacing:.5px;
+    background:linear-gradient(94deg,#fff3c9 2%,var(--gold) 28%,var(--orange) 55%,var(--pink) 78%,var(--violet) 98%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.92);paint-order:stroke fill;filter:drop-shadow(0 6px 30px rgba(255,170,80,.25));background-size:220% 100%;animation:shimmer 7s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .ticker{display:inline-block;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:clamp(16px,4vw,23px);font-weight:700;
+    letter-spacing:3px;color:var(--gold);border:1.5px dashed rgba(255,215,106,.6);padding:9px 24px;border-radius:999px;background:rgba(22,15,3,.6)}
+  .tagline .futureline{font-family:'Ethnocentric','Orbitron','Archivo Black',sans-serif;font-weight:400;color:var(--gold);letter-spacing:.5px;font-size:1.05em}
+  .tagline{margin:12px auto 0;max-width:600px;font-size:clamp(17px,3.4vw,21px);line-height:1.5;color:#e9dfc4;font-weight:500}
+  .tagline b{color:#fff}
+  .art-card{margin:26px auto 0;max-width:580px;padding:12px;border-radius:24px;position:relative;
+    background:linear-gradient(160deg,rgba(255,215,106,.28),rgba(166,120,255,.20) 55%,rgba(255,92,138,.18));
+    border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(166,120,255,.18);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .art-card:hover{transform:translateY(-6px) scale(1.012)}
+  .socialrow{display:flex;gap:12px;justify-content:center;margin:18px auto 0;max-width:560px}
+  .socialcard{flex:1;text-align:center;padding:13px 10px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.5px;transition:.2s}
+  .socialcard:hover{border-color:rgba(255,215,106,.65);color:var(--gold)}
+  .art{width:100%;display:block;border-radius:16px}
+  section{margin-top:34px}
+  .sec-title{font-family:'Ethnocentric','Orbitron','Archivo Black',sans-serif;font-size:clamp(24px,5vw,36px);color:#fff;letter-spacing:.5px}
+  .sec-title .g{color:var(--gold)}
+  .cd-box{margin:14px auto 0;max-width:520px;padding:12px 10px 14px;border-radius:20px;background:var(--panel);
+    border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:0 22px 60px rgba(0,0,0,.5)}
+  .cd-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--violet);text-transform:uppercase}
+  .cd{display:flex;justify-content:center;gap:7px;margin-top:12px;flex-wrap:wrap}
+  .tile{min-width:70px;padding:8px 4px 7px;border-radius:16px;background:linear-gradient(180deg,#211640,#0c0719);
+    border:1px solid rgba(255,215,106,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 10px 24px rgba(0,0,0,.35)}
+  .tile .n{font-family:'Ethnocentric','Orbitron','Archivo Black',sans-serif;font-size:30px;color:#3dff73;line-height:1;text-shadow:0 0 14px rgba(61,255,115,.45)}
+  .tile .u{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#a294c4;text-transform:uppercase}
+  .pitch{max-width:840px;margin:20px auto 0;font-size:clamp(16px,3vw,18.5px);line-height:1.75;color:#e9dfc4}
+  .cred{margin:16px auto 0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;color:#a294c4}.cred a{color:var(--gold);text-decoration:underline}
+  .pitch b{color:var(--gold)} .pitch .w{color:#fff;font-weight:700}
+  .ca{margin:24px auto 0;max-width:700px;padding:22px 18px;border-radius:18px;text-align:center;
+    background:linear-gradient(180deg,#1a1106,#0d0803);border:1px solid rgba(255,138,60,.5);box-shadow:0 16px 44px rgba(0,0,0,.5)}
+  .ca .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--orange);text-transform:uppercase}
+  .ca .v{margin-top:11px;font-family:'JetBrains Mono',monospace;font-size:15.5px;word-break:break-all;color:#fff}
+  .ca button{margin-top:15px;background:linear-gradient(94deg,var(--gold),var(--orange));color:#170e02;border:none;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;padding:10px 24px;border-radius:999px;cursor:pointer;font-size:13.5px;letter-spacing:1px;transition:.15s}
+  .ca button:hover{filter:brightness(1.08)} .ca button:active{transform:scale(.96)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:24px auto 0;max-width:1080px;text-align:left}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .3s,border-color .3s}
+  .step:hover{transform:translateY(-5px);border-color:rgba(255,215,106,.55)}
+  .step .num{font-family:'Ethnocentric','Orbitron','Archivo Black',sans-serif;font-size:24px;color:var(--gold)}
+  .step h3{font-size:14.5px;letter-spacing:1px;margin:9px 0 7px;color:#fff;text-transform:uppercase}
+  .step p{font-size:14px;line-height:1.65;color:#cfc3ab}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px auto 0;max-width:1080px}
+  .fact{border:1px solid var(--line);border-radius:14px;padding:14px 10px;background:rgba(13,8,25,.6)}
+  .fact .fv{font-family:'Ethnocentric','Orbitron','Archivo Black',sans-serif;font-size:19px;color:#fff}
+  .fact .fl{margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#a294c4;text-transform:uppercase}
+  .links{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .links a{color:#170e02;background:linear-gradient(94deg,var(--gold),var(--orange));text-decoration:none;
+    padding:13px 26px;border-radius:999px;font-weight:700;font-size:14.5px;box-shadow:0 10px 26px rgba(255,170,80,.28);transition:.2s}
+  .links a:hover{transform:translateY(-2px);filter:brightness(1.07)}
+  .links a.alt{background:transparent;color:var(--violet);border:1.5px solid var(--violet);box-shadow:none}
+  .links a.alt:hover{color:#fff;border-color:#fff}
+  .fine{margin-top:52px;font-size:12.5px;color:#8d81a3;line-height:1.85}
+  /* scroll reveal */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+  @media (min-width:960px){
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;text-align:left;margin-top:10px}
+    .hero-text{text-align:left}
+    .hero-text .tagline{margin-left:0}
+    .hero-text .cd-box{margin-left:0}
+    .hero-text .cd{justify-content:flex-start}
+    .hero-art .socialrow{max-width:none}
+  }
+  .tile .n.tick{animation:tickpop .32s ease}
+  @keyframes tickpop{35%{transform:scale(1.16)}}
+  .cd-box.pulse{animation:cdpulse 1.6s ease-in-out infinite}
+  @keyframes cdpulse{0%,100%{box-shadow:0 0 0 rgba(61,255,115,0)}50%{box-shadow:0 0 34px rgba(61,255,115,.28)}}
+  .minicd{display:none;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:#3dff73;border:1px solid rgba(61,255,115,.45);border-radius:999px;padding:6px 12px;background:rgba(6,20,10,.55);white-space:nowrap}
+  .minicd.show{display:inline-block}
+  .hero-art .art-card{perspective:900px}
+  .art-card{position:relative;overflow:hidden}
+  .art-card::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+  @keyframes shine{0%,55%{left:-70%}85%,100%{left:130%}}
+  .dropball{position:fixed;left:50%;top:-90px;width:56px;height:56px;margin-left:-28px;border-radius:50%;z-index:60;pointer-events:none;background:radial-gradient(circle at 35% 32%,#fff8dd,#ffd76a 45%,#ff8a3c 78%,#b3541e);box-shadow:0 0 44px rgba(255,183,77,.85),inset 0 -8px 16px rgba(120,40,0,.45)}
+  .dropball.fall{animation:dropfall 2.3s cubic-bezier(.45,0,.9,.55) forwards}
+  @keyframes dropfall{0%{top:-90px}70%{top:56vh}82%{top:47vh}92%{top:53vh}100%{top:50vh}}
+  @media (max-width:560px){ .bar nav a{padding:7px 9px;font-size:12px} .tile{min-width:66px} .tile .n{font-size:27px} .bar .logo{font-size:12.5px} .bar .logo .barstamp{height:26px} .marquee{margin-top:84px} }
+
+  @font-face{font-family:'Ethnocentric';src:url('ethnocentric.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="aurora"></div>
+<div class="dropball" id="dropball"></div>
+
+<header class="bar">
+  <a class="logo" href="#"><span class="logotitle">DROPPED<span>BALLS</span></span><img class="barstamp" src="stamp.png" alt="Dev'd by Sunny — Sunny Dev stamp"></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#buy">How to Ape</a>
+    <a class="cta" href="index.html#ca">Get the CA</a>
+  </nav>
+</header>
+
+<div class="marquee"><div class="track" id="mtrack"></div></div>
+
+<div class="wrap">
+  <section class="sec rv" id="why">
+    <h2>WHY <span class="grad">APE?</span></h2>
+    <p>One night a year, the whole world watches the same countdown. This is the coin built for that exact moment — the name says it, the art says it, and the clock is already running.</p>
+    <div class="steps">
+      <div class="step"><div class="stepnum">✦</div><h3>The moment is real</h3><p>Midnight in Times Square is the biggest countdown on Earth. DROPPEDBALLS is named for it — no explanation needed, the joke lands on sight.</p></div>
+      <div class="step"><div class="stepnum">✦</div><h3>Fair from second one</h3><p>1 billion supply, no presale, no team bag. The dev buy goes in the open at launch, same as yours.</p></div>
+      <div class="step"><div class="stepnum">✦</div><h3>A dev with receipts</h3><p>Serial #016. Every launch public, every result on the record — the wins and the kills. Nothing hidden, nothing renamed.</p></div>
+      <div class="step"><div class="stepnum">✦</div><h3>Early is the play</h3><p>The ball drops once. After midnight the story is already told — the pair you bring to the countdown is the whole point.</p></div>
+    </div>
+  </section>
+
+  <p class="fine">DROPPEDBALLS is a memecoin. It can go to zero. This page is the joke and the countdown — not financial advice. Never ape more than you can afford to watch drop.</p>
+</div>
+<script>
+  var phrase = '$DROPPEDBALLS &nbsp;✦&nbsp; NEW YEAR NEW MEME &nbsp;✦&nbsp; LET YOUR NUTS HANG &nbsp;✦&nbsp; THE BALL DROPS AT MIDNIGHT &nbsp;✦&nbsp; SUNNY DEV #016 &nbsp;✦&nbsp; ';
+  document.getElementById('mtrack').innerHTML = '<span>'+phrase.repeat(4)+'</span><span>'+phrase.repeat(4)+'</span>';
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
