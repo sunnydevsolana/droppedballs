@@ -268,7 +268,7 @@
       if(!window.__dropped){window.__dropped=true;fireConfetti(160));setTimeout(function(){fireConfetti(120)},700);setTimeout(function(){fireConfetti(120)},1500);}
       return;
     }
-    var hv = pad(Math.floor(diff/3600000)), mv = pad(Math.floor(diff/60000)%60), sv = pad(Math.floor(diff/1000)%60);
+    var hv = pad(Math.floor(diff/3600000)), mv= pad(Math.floor(diff/60000)%60), sv = pad(Math.floor(diff/1000)%60);
     document.getElementById('h').textContent = hv;
     document.getElementById('m').textContent = mv;
     var sEl = document.getElementById('s');
