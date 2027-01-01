@@ -136,9 +136,7 @@
   .art-card{position:relative;overflow:hidden}
   .art-card::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
   @keyframes shine{0%,55%{left:-70%}85%,100%{left:130%}}
-  .dropball{position:fixed;left:50%;top:-90px;width:56px;height:56px;margin-left:-28px;border-radius:50%;z-index:60;pointer-events:none;background:radial-gradient(circle at 35% 32%,#fff8dd,#ffd76a 45%,#ff8a3c 78%,#b3541e);box-shadow:0 0 44px rgba(255,183,77,.85),inset 0 -8px 16px rgba(120,40,0,.45)}
-  .dropball.fall{animation:dropfall 2.3s cubic-bezier(.45,0,.9,.55) forwards}
-  @keyframes dropfall{0%{top:-90px}70%{top:56vh}82%{top:47vh}92%{top:53vh}100%{top:50vh}}
+ @keyframes dropfall{0%{top:-90px}70%{top:56vh}82%{top:47vh}92%{top:53vh}100%{top:50vh}}
   @keyframes dropin{0%{transform:translateY(-90px);opacity:0}55%{transform:translateY(7px);opacity:1}76%{transform:translateY(-3px)}100%{transform:translateY(0)}}
   #artfx{display:none}
   .art-card{touch-action:pan-y;cursor:grab}
@@ -153,7 +151,6 @@
 <body>
 <canvas id="fx"></canvas>
 <div class="aurora"></div>
-<div class="dropball" id="dropball"></div>
 
 <header class="bar">
   <a class="logo" href="#"><span class="logotitle">DROPPED<span>BALLS</span></span><img class="barstamp" src="stamp.png" alt="Dev'd by Sunny — Sunny Dev stamp"></a>
@@ -268,7 +265,7 @@
       var lb=document.getElementById('cdlabel');
       lb.textContent='THE BALLS HAVE DROPPED — IT\'S LIVE. WELCOME TO 2027.';
       lb.style.color='#3dff73';
-      if(!window.__dropped){window.__dropped=true;document.getElementById('dropball').classList.add('fall');fireConfetti(160);setTimeout(function(){fireConfetti(120)},700);setTimeout(function(){fireConfetti(120)},1500);}
+      if(!window.__dropped){window.__dropped=true;fireConfetti(160));setTimeout(function(){fireConfetti(120)},700);setTimeout(function(){fireConfetti(120)},1500);}
       return;
     }
     var hv = pad(Math.floor(diff/3600000)), mv = pad(Math.floor(diff/60000)%60), sv = pad(Math.floor(diff/1000)%60);
